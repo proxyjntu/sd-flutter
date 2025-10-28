@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Credit Card Processing System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+    .container {
+      background: white;
+      padding: 20px 30px;
+      border-radius: 8px;
+      margin-top: 40px;
+      width: 350px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      color: #2c3e50;
+    }
+    input[type="text"], input[type="password"], input[type="number"] {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0 16px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 12px;
+      font-size: 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    button:hover {
+      background-color: #219150;
+    }
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      color: red;
+    }
+    .hidden {
+      display: none;
+    }
+    .transaction-list {
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 10px;
+      font-size: 14px;
+      background: #fafafa;
+    }
+    .transaction-item {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="login-container">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" />
+    <input type="password" id="password" placeholder="Password" />
+    <button onclick="login()">Login</button>
+    <div class="message" id="login-message"></div>
+  </div>
+
+  <div class="container hidden" id="dashboard-container">
+    <h2>Welcome, <span id="user-name"></span></h2>
+
+    <h3>Make Payment</h3>
+    <input type="number" id="amount" placeholder="Enter amount" />
+    <input type="text" id="card-number" placeholder="Card Number" maxlength="16" />
+    <button onclick="makePayment()">Pay</button>
+
+    <h3>Transaction History</h3>
+    <div class="transaction-list" id="transaction-list">
+      <!-- Transactions appear here -->
+    </div>
+
+    <button onclick="logout()" style="background-color:#c0392b; margin-top: 20px;">Logout</button>
+  </div>
+
+  <script>
+    // Simulated user database
+    const users = {
+      'user1': 'password123',
+      'admin': 'adminpass'
+    };
+
+    // Transactions array
+    let transactions = [];
+
+    function login() {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const message = document.getElementById('login-message');
+
+      if(users[username] && users[username] === password) {
+        message.style.color = 'green';
+        message.textContent = 'Login successful!';
+        setTimeout(() => {
+          document.getElementById('login-container').classList.add('hidden');
+          document.getElementById('dashboard-container').classList.remove('hidden');
+          document.getElementById('user-
